@@ -1,18 +1,28 @@
-# React + Vite
+# 📱 Phonebook App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive contact management application built with **React**, **Formik**, **Yup**, and **Tailwind CSS**. The app allows users to add, search, and delete contacts with real-time validation and data persistence in `localStorage`.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-38B2AC?style=for-the-badge&logo=tailwind-css)
+![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?style=for-the-badge&logo=vite)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Contact Management:** Add new contacts with name and phone number; remove existing entries instantly.
+- **Real-time Search:** Dynamic filtering by contact name (case-insensitive) without mutating the master list.
+- **Form Validation:** Comprehensive client-side validation built with **Formik** and **Yup**.
+- **Data Persistence:** Automatic sync with `localStorage` using React `useEffect`.
+- **Responsive UI:** Clean, mobile-friendly design styled with **Tailwind CSS**.
+- **Unique Key Generation:** Safe dynamic IDs using `nanoid`.
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Core:** React 18, JavaScript (ES6+)
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS
+- **Form Handling & Validation:** Formik, Yup
+- **Utilities:** `nanoid`
