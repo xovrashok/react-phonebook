@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { nanoid } from "nanoid";
-import "./App.css";
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 import SearchBox from "./components/SearchBox";
