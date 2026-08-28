@@ -1,56 +1,39 @@
-import { useState, useEffect } from "react";
-import { nanoid } from "nanoid";
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 import SearchBox from "./components/SearchBox";
 
 function App() {
-  const [contacts, setContacts] = useState(() => {
-    const savedData = localStorage.getItem("contacts");
-    return savedData ? JSON.parse(savedData) : [];
-  });
-
-  const [filter, setFilter] = useState("");
-
-  useEffect(() => {
-    localStorage.setItem("contacts", JSON.stringify(contacts));
-  }, [contacts]);
-
-  const initialValues = {
-    name: "",
-    number: "",
-  };
-
-  const handleSubmit = (values, actions) => {
-    const newContact = {
-      id: nanoid(),
-      name: values.name,
-      number: values.number,
-    };
-    setContacts((prev) => [...prev, newContact]);
-    actions.resetForm();
-  };
-
-  const handleDelete = (id) => {
-    setContacts((prev) => prev.filter((contact) => contact.id !== id));
-  };
-
-  const handleChange = (e) => {
-    setFilter(e.target.value);
-  };
-
-  const visibleContacts = contacts.filter((contact) =>
-    contact.name.toLowerCase().includes(filter.toLowerCase()),
-  );
-
   return (
-    <>
-      <ContactForm initialValues={initialValues} onSubmit={handleSubmit} />
-      <SearchBox value={filter} onChange={handleChange} />
-      {contacts && (
-        <ContactList contacts={visibleContacts} onDelete={handleDelete} />
-      )}
-    </>
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-slate-800 selection:text-slate-100 flex flex-col items-center p-4 sm:p-8 md:p-12">
+      <header className="w-full max-w-4xl mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800/80 pb-6 gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <span className="w-2 h-2 rounded-full bg-slate-400 animate-pulse" />
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+              Workspace Registry
+            </span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+            Client Hub
+          </h1>
+        </div>
+
+        <div className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs font-medium text-slate-400">
+          Redux Architecture Edition
+        </div>
+      </header>
+
+      <main className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <section className="lg:col-span-5 w-full">
+          <ContactForm />
+        </section>
+
+        <section className="lg:col-span-7 w-full flex flex-col">
+          <SearchBox />
+          <ContactList />
+        </section>
+      </main>
+    </div>
   );
 }
 
