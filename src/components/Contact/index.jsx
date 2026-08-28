@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { deleteContact } from "../../redux/contactsSlice";
 import toast from "react-hot-toast";
+import ConfirmModal from "../ConfirmModal";
 
 const Contact = ({ id, name, number, category = "work" }) => {
+  const [modalIsOpen, setModalIsOpen] = useState(false);
   const dispatch = useDispatch();
   const avatarLetter = name ? name.charAt(0).toUpperCase() : "?";
 
@@ -17,6 +20,7 @@ const Contact = ({ id, name, number, category = "work" }) => {
   const handleDelete = () => {
     dispatch(deleteContact(id));
     notify();
+    setModalIsOpen(false);
   };
 
   return (
@@ -60,7 +64,7 @@ const Contact = ({ id, name, number, category = "work" }) => {
       </div>
 
       <button
-        onClick={handleDelete}
+        onClick={() => setModalIsOpen(true)}
         title="Delete contact"
         className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer shrink-0"
       >
@@ -78,6 +82,13 @@ const Contact = ({ id, name, number, category = "work" }) => {
           />
         </svg>
       </button>
+      <ConfirmModal
+        isOpen={modalIsOpen}
+        onRequestClose={() => setModalIsOpen(false)}
+        name={name}
+        handleDelete={handleDelete}
+        handleCancel={() => setModalIsOpen(false)}
+      />
     </div>
   );
 };

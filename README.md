@@ -12,7 +12,8 @@ A modern, responsive contact management application built with **React**, **Redu
 ## ✨ Features
 
 - **Global State Management:** Predictable, centralized state architecture powered by **Redux Toolkit** (slices, reducers, and global store).
-- **Contact Management:** Add new contacts with name, phone number, and assign them to specific categories (_Work_, _Personal_, _Lead_). Remove existing entries instantly.
+- **Contact Management:** Add new contacts with name, phone number, and assign them to specific categories (_Work_, _Personal_, _Lead_). Remove existing entries with delete confirmation.
+- **Confirmation Dialogs:** Interactive delete protection modal dialogs built with **react-modal**.
 - **Advanced Real-time Search:** Dynamic multi-layered filtering by contact name (case-insensitive) and category tags.
 - **Form Validation:** Comprehensive client-side validation built with **Formik** and **Yup**.
 - **Interactive Notifications:** Instant toast notifications on contact operations provided by **react-hot-toast**.
@@ -29,7 +30,7 @@ A modern, responsive contact management application built with **React**, **Redu
 - **Build Tool:** Vite
 - **Styling:** Tailwind CSS
 - **Form Handling & Validation:** Formik, Yup
-- **Utilities & UI:** `nanoid`, `react-hot-toast`
+- **Utilities & UI:** `nanoid`, `react-hot-toast`, `react-modal`
 
 ---
 
@@ -38,7 +39,7 @@ A modern, responsive contact management application built with **React**, **Redu
 ```text
 src/
 ├── assets/          # Static assets & icons
-├── components/      # UI components (ContactForm, ContactList, SearchBox, Contact)
+├── components/      # UI components (ContactForm, ContactList, SearchBox, Contact, ConfirmModal)
 ├── redux/           # Redux Toolkit store & slices
 │   ├── contactsSlice.js
 │   ├── filtersSlice.js
