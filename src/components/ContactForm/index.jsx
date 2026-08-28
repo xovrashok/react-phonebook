@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { addContact } from "../../redux/contactsSlice";
 import * as Yup from "yup";
 import { nanoid } from "nanoid";
+import toast from "react-hot-toast";
 
 const FeedbackSchema = Yup.object().shape({
   name: Yup.string()
@@ -30,6 +31,8 @@ const ContactForm = ({ initialValues }) => {
     ...initialValues,
   };
 
+  const notify = () => toast.success("Contact added successfully!");
+
   const handleSubmit = (values, actions) => {
     const newContact = {
       id: nanoid(),
@@ -38,6 +41,7 @@ const ContactForm = ({ initialValues }) => {
 
     dispatch(addContact(newContact));
     actions.resetForm();
+    notify();
   };
 
   return (

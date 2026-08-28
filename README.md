@@ -15,6 +15,7 @@ A modern, responsive contact management application built with **React**, **Redu
 - **Contact Management:** Add new contacts with name, phone number, and assign them to specific categories (_Work_, _Personal_, _Lead_). Remove existing entries instantly.
 - **Advanced Real-time Search:** Dynamic multi-layered filtering by contact name (case-insensitive) and category tags.
 - **Form Validation:** Comprehensive client-side validation built with **Formik** and **Yup**.
+- **Interactive Notifications:** Instant toast notifications on contact operations provided by **react-hot-toast**.
 - **Data Persistence:** Automatic sync and rehydration with `localStorage` utilizing **Redux Persist**.
 - **Responsive UI:** Clean, dark-mode inspired mobile-friendly design styled with **Tailwind CSS**.
 - **Unique Key Generation:** Safe dynamic IDs using `nanoid`.
@@ -28,7 +29,7 @@ A modern, responsive contact management application built with **React**, **Redu
 - **Build Tool:** Vite
 - **Styling:** Tailwind CSS
 - **Form Handling & Validation:** Formik, Yup
-- **Utilities:** `nanoid`
+- **Utilities & UI:** `nanoid`, `react-hot-toast`
 
 ---
 

@@ -1,3 +1,4 @@
+import { Toaster } from "react-hot-toast";
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 import SearchBox from "./components/SearchBox";
@@ -31,6 +32,18 @@ function App() {
         <section className="lg:col-span-7 w-full flex flex-col">
           <SearchBox />
           <ContactList />
+
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3000,
+              style: {
+                background: "#0f172a",
+                color: "#f8fafc",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+              },
+            }}
+          />
         </section>
       </main>
     </div>

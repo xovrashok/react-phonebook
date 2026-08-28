@@ -1,5 +1,6 @@
 import { useDispatch } from "react-redux";
 import { deleteContact } from "../../redux/contactsSlice";
+import toast from "react-hot-toast";
 
 const Contact = ({ id, name, number, category = "work" }) => {
   const dispatch = useDispatch();
@@ -9,6 +10,13 @@ const Contact = ({ id, name, number, category = "work" }) => {
     work: "bg-slate-800/60 text-slate-300 border-slate-700/60",
     personal: "bg-emerald-950/40 text-emerald-400 border-emerald-800/40",
     lead: "bg-amber-950/40 text-amber-400 border-amber-800/40",
+  };
+
+  const notify = () => toast.error(`Contact ${name} deleted`);
+
+  const handleDelete = () => {
+    dispatch(deleteContact(id));
+    notify();
   };
 
   return (
@@ -52,7 +60,7 @@ const Contact = ({ id, name, number, category = "work" }) => {
       </div>
 
       <button
-        onClick={() => dispatch(deleteContact(id))}
+        onClick={handleDelete}
         title="Delete contact"
         className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer shrink-0"
       >
