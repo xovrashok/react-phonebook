@@ -1,6 +1,6 @@
 # 📱 Phonebook App (Redux Architecture Edition)
 
-A modern, responsive contact management application built with **React**, **Redux Toolkit**, **Formik**, and **Tailwind CSS**. The app allows users to add, search, and delete contacts with real-time validation, category filtering, and robust global state management with automatic data persistence.
+A modern, responsive contact management application built with **React**, **Redux Toolkit**, **Formik**, and **Tailwind CSS**. The app allows users to add, search, edit, and delete contacts with real-time validation, category filtering, and robust global state management with automatic data persistence.
 
 ![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-593D88?style=for-the-badge&logo=redux&logoColor=white)
@@ -12,14 +12,14 @@ A modern, responsive contact management application built with **React**, **Redu
 ## ✨ Features
 
 - **Global State Management:** Predictable, centralized state architecture powered by **Redux Toolkit** (slices, reducers, and global store).
-- **Contact Management:** Add new contacts with name, phone number, and assign them to specific categories (_Work_, _Personal_, _Lead_). Remove existing entries with delete confirmation.
-- **Confirmation Dialogs:** Interactive delete protection modal dialogs built with **react-modal**.
+- **Contact Management:** Add, edit, and delete contacts with name, phone number, and assigned categories (_Work_, _Personal_, _Lead_).
+- **Edit & Update Flow:** Pre-filled interactive modal form allowing quick contact details updates.
+- **Confirmation Dialogs:** Interactive delete protection powered by **react-modal**.
 - **Advanced Real-time Search:** Dynamic multi-layered filtering by contact name (case-insensitive) and category tags.
 - **Form Validation:** Comprehensive client-side validation built with **Formik** and **Yup**.
 - **Interactive Notifications:** Instant toast notifications on contact operations provided by **react-hot-toast**.
 - **Data Persistence:** Automatic sync and rehydration with `localStorage` utilizing **Redux Persist**.
 - **Responsive UI:** Clean, dark-mode inspired mobile-friendly design styled with **Tailwind CSS**.
-- **Unique Key Generation:** Safe dynamic IDs using `nanoid`.
 
 ---
 
@@ -39,7 +39,7 @@ A modern, responsive contact management application built with **React**, **Redu
 ```text
 src/
 ├── assets/          # Static assets & icons
-├── components/      # UI components (ContactForm, ContactList, SearchBox, Contact, ConfirmModal)
+├── components/      # UI components (ContactForm, ContactList, SearchBox, Contact, ConfirmModal, EditContactModal)
 ├── redux/           # Redux Toolkit store & slices
 │   ├── contactsSlice.js
 │   ├── filtersSlice.js
