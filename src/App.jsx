@@ -1,9 +1,19 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Toaster } from "react-hot-toast";
 import ContactForm from "./components/ContactForm";
 import ContactList from "./components/ContactList";
 import SearchBox from "./components/SearchBox";
+import { fetchContacts } from "./redux/contactsOps";
 
 function App() {
+  const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.contacts.loading);
+  const error = useSelector((state) => state.contacts.error);
+
+  useEffect(() => {
+    dispatch(fetchContacts());
+  }, [dispatch]);
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-slate-800 selection:text-slate-100 flex flex-col items-center p-4 sm:p-8 md:p-12">
       <header className="w-full max-w-4xl mb-10 flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-800/80 pb-6 gap-4">
@@ -31,6 +41,10 @@ function App() {
 
         <section className="lg:col-span-7 w-full flex flex-col">
           <SearchBox />
+          {isLoading && !error && (
+            <b className="text-slate-400">Request in progress...</b>
+          )}
+          {error && <b className="text-rose-400">Error: {error}</b>}
           <ContactList />
 
           <Toaster

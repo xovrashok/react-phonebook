@@ -1,9 +1,8 @@
 import { useId } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { useDispatch } from "react-redux";
-import { addContact } from "../../redux/contactsSlice";
+import { addContact } from "../../redux/contactsOps";
 import * as Yup from "yup";
-import { nanoid } from "nanoid";
 import toast from "react-hot-toast";
 
 const FeedbackSchema = Yup.object().shape({
@@ -34,12 +33,7 @@ const ContactForm = ({ initialValues }) => {
   const notify = () => toast.success("Contact added successfully!");
 
   const handleSubmit = (values, actions) => {
-    const newContact = {
-      id: nanoid(),
-      ...values,
-    };
-
-    dispatch(addContact(newContact));
+    dispatch(addContact(values));
     actions.resetForm();
     notify();
   };

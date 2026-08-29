@@ -1,21 +1,9 @@
 import Contact from "../Contact";
 import { useSelector } from "react-redux";
+import { selectFilteredContacts } from "../../redux/selectors";
 
 const ContactList = () => {
-  const contacts = useSelector((state) => state.contacts.items);
-  const filter = useSelector((state) => state.filters.name);
-  const categoryFilter = useSelector((state) => state.filters.category);
-
-  const visibleContacts = contacts.filter((contact) => {
-    const matchesName = contact.name
-      .toLowerCase()
-      .includes(filter.toLowerCase());
-
-    const matchesCategory =
-      categoryFilter === "all" || contact.category === categoryFilter;
-
-    return matchesName && matchesCategory;
-  });
+  const visibleContacts = useSelector(selectFilteredContacts);
 
   return (
     <div className="w-full max-w-4xl">

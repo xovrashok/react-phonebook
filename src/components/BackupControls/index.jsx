@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { importContacts } from "../../redux/contactsSlice";
+import { addContact } from "../../redux/contactsOps";
 import toast from "react-hot-toast";
 
 const BackupControls = () => {
@@ -37,15 +37,31 @@ const BackupControls = () => {
     if (!file) return;
 
     fileReader.readAsText(file, "UTF-8");
-    fileReader.onload = (e) => {
+    fileReader.onload = async (e) => {
       try {
         const parsedContacts = JSON.parse(e.target.result);
 
         if (Array.isArray(parsedContacts)) {
-          dispatch(importContacts(parsedContacts));
-          toast.success(
-            `Successfully imported ${parsedContacts.length} contacts!`,
-          );
+          const loadingToast = toast.loading("Importing contacts to server...");
+
+          let successCount = 0;
+          for (const item of parsedContacts) {
+            const newContact = {
+              name: item.name || "Unnamed",
+              number: item.number || "",
+              category: item.category || "work",
+            };
+
+            try {
+              await dispatch(addContact(newContact)).unwrap();
+              successCount += 1;
+            } catch (err) {
+              console.error("Failed to import contact:", item, err);
+            }
+          }
+
+          toast.dismiss(loadingToast);
+          toast.success(`Successfully imported ${successCount} contacts!`);
         } else {
           toast.error("Invalid JSON format. Expected an array of contacts.");
         }
