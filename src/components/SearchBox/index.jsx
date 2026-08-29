@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import { changeFilter, changeCategory } from "../../redux/filtersSlice";
+import BackupControls from "../BackupControls";
 
 const SearchBox = () => {
   const dispatch = useDispatch();
@@ -16,6 +17,9 @@ const SearchBox = () => {
   return (
     <div className="w-full max-w-md mb-8 flex flex-col gap-3">
       <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <BackupControls />
+        </div>
         <label
           htmlFor="search-contacts"
           className="text-xs font-semibold tracking-wider text-slate-300 uppercase"

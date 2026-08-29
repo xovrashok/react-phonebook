@@ -18,8 +18,12 @@ const slice = createSlice({
         state.items[index] = action.payload;
       }
     },
+    importContacts(state, action) {
+      state.items.push(...action.payload);
+    },
   },
 });
 
-export const { addContact, deleteContact, editContact } = slice.actions;
+export const { addContact, deleteContact, editContact, importContacts } =
+  slice.actions;
 export default slice.reducer;
