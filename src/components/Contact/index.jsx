@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { deleteContact, editContact } from "../../redux/contactsOps";
+import { deleteContact, editContact } from "../../redux/contacts/operations";
 import toast from "react-hot-toast";
 import ConfirmModal from "../ConfirmModal";
 import EditContactModal from "../EditContactModal";

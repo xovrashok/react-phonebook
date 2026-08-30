@@ -4,7 +4,7 @@ import {
   addContact,
   deleteContact,
   editContact,
-} from "./contactsOps";
+} from "../contacts/operations";
 
 const handlePending = (state) => {
   state.loading = true;

@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { changeFilter, changeCategory } from "../../redux/filtersSlice";
+import { changeFilter, changeCategory } from "../../redux/filters/slice";
 import BackupControls from "../BackupControls";
 
 const SearchBox = () => {

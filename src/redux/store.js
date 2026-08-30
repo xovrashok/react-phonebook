@@ -10,25 +10,24 @@ import {
   REGISTER,
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import contactsReducer from "./contactsSlice";
-import { filtersReducer } from "./filtersSlice";
+import contactsReducer from "./contacts/slice";
+import { filtersReducer } from "./filters/slice";
+import { authReducer } from "./auth/slice";
 
-const storageObject = storage.default || storage;
+const storageApi = storage.default || storage;
 
-const contactsPersistConfig = {
-  key: "contacts",
-  storage: storageObject,
-  whitelist: ["items"],
+const authPersistConfig = {
+  key: "auth",
+  storage: storageApi,
+  whitelist: ["token"],
 };
 
-const persistedContactsReducer = persistReducer(
-  contactsPersistConfig,
-  contactsReducer,
-);
+const persistedAuthReducer = persistReducer(authPersistConfig, authReducer);
 
 export const store = configureStore({
   reducer: {
-    contacts: persistedContactsReducer,
+    auth: persistedAuthReducer,
+    contacts: contactsReducer,
     filters: filtersReducer,
   },
   middleware: (getDefaultMiddleware) =>
